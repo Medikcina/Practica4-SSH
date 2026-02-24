@@ -68,3 +68,36 @@ function Verificar-Estado-Servicio {
     }
     Read-Host "Enter para continuar..."
 }
+function Mostrar-Estado-Sistema {
+    Clear-Host
+    Write-Host "==========================================" -ForegroundColor Cyan
+    Write-Host "       ESTADO DEL SISTEMA (WINDOWS)       " -ForegroundColor Cyan
+    Write-Host "==========================================" -ForegroundColor Cyan
+    Write-Host ""
+
+    # Nombre del equipo
+    $Hostname = $env:COMPUTERNAME
+    Write-Host " Nombre del equipo: " -NoNewline; Write-Host "$Hostname" -ForegroundColor Green
+
+    # IP Actual 
+    $IPInfo = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike "127*" -and $_.InterfaceAlias -like "*Ethernet 2*" }
+    $IP = if ($IPInfo) { $IPInfo.IPAddress } else { "No detectada" }
+    Write-Host " IP Actual:         " -NoNewline; Write-Host "$IP" -ForegroundColor Green
+
+    # Espacio en disco 
+    $Disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+    $TotalGB = [Math]::Round($Disk.Size / 1GB, 2)
+    $FreeGB = [Math]::Round($Disk.FreeSpace / 1GB, 2)
+    $UsedGB = $TotalGB - $FreeGB
+
+    Write-Host ""
+    Write-Host " Espacio en disco (C:)" -ForegroundColor Yellow
+    Write-Host " ---------------------" -ForegroundColor DarkGray
+    Write-Host "   Total: $TotalGB GB"
+    Write-Host "   Usado: $UsedGB GB" -ForegroundColor Red
+    Write-Host "   Libre: $FreeGB GB" -ForegroundColor Green
+    
+    Write-Host ""
+    Write-Host "==========================================" -ForegroundColor Cyan
+    Read-Host " Presiona Enter para volver al menú..."
+}
