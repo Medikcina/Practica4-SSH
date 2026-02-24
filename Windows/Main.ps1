@@ -14,12 +14,13 @@ Verificar-Admin
 while ($true) {
     Clear-Host
     Write-Host "--- GESTOR UNIFICADO (WINDOWS SERVER) ---" -ForegroundColor Cyan
-    Write-Host "1. DHCP`n2. DNS`n3. Estado`n4. Salir"
+    Write-Host "1. DHCP`n2. DNS`n3. Estado`n4. Estado del Sistema`n5. Salir"
     $op = Read-Host "Opcion"
     switch ($op) {
         "1" { SubMenu-DHCP }
         "2" { SubMenu-DNS }
         "3" { Verificar-Estado-Servicio }
-        "4" { exit }
+        "4" { Mostrar-Estado-Sistema }
+        "5" { exit }
     }
 }
